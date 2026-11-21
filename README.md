@@ -1,17 +1,17 @@
 # 🏪 DukaanAI – AI-Powered Digital Business Assistant
 
-DukaanAI is an AI-powered digital business management platform designed to help small shop owners manage their daily business activities more efficiently.
+DukaanAI is an AI-powered digital business management platform designed to help small shop owners manage their daily business activities efficiently.
 
 It brings essential business operations such as sales tracking, inventory management, customer records, expense tracking, financial reporting, and AI-powered assistance into one platform.
 
-The platform combines digital record-keeping with voice-based interaction and intelligent financial insights to make everyday shop management easier and more accessible.
+The platform combines digital record-keeping, voice-based interaction, and intelligent financial insights to make everyday shop management easier, smarter, and more accessible.
 
 ## ✨ Features
 
 - **User-Driven Store Setup:** Shopkeepers can enter their own store name, owner name, and opening cash drawer balance.
 - **Dashboard:** View important business information and daily financial performance.
 - **Sales Management:** Record and monitor daily sales through manual entry and inventory-based sales.
-- **Voice-to-Transaction Conversion:** Convert spoken sales, Udhaar/credit entries, and expenses into transaction records using the browser Web Speech API (`en-IN`) and Google Gemini.
+- **Voice-to-Transaction Conversion:** Convert spoken sales, Udhaar/credit entries, and expenses into structured transaction records using the browser Web Speech API (`en-IN`) and Google Gemini.
 - **Inventory Management:** Manage products, product details, stock quantities, and inventory information.
 - **Customer Management:** Maintain customer records and track credit transactions through the Udhaar Book.
 - **Expense Tracking:** Record and monitor daily business expenses.
@@ -21,20 +21,31 @@ The platform combines digital record-keeping with voice-based interaction and in
 - **Data Visualization:** Interactive financial charts and dashboard visualizations using Recharts.
 - **DukaanAI Assistant:** Get AI-powered answers and useful business insights based on available shop data.
 
-## 🤖 AI Integration
+## 🤖 AI Models and API Integration
 
-DukaanAI integrates **Google Gemini 2.5 Flash** to provide intelligent business assistance.
+DukaanAI integrates Google's Gemini AI to provide intelligent business assistance and voice-based transaction processing.
 
-The AI assistant can:
+**AI Model:** Google Gemini 2.5 Flash (`gemini-2.5-flash`)
 
-- Answer financial and business-related questions.
-- Analyze available shop data.
-- Provide insights based on sales, expenses, customers, and products.
-- Convert voice-based business entries into structured transaction information.
+**AI Provider:** Google AI
 
-**AI Model:** Gemini 2.5 Flash (`gemini-2.5-flash`)  
-**API:** Google Gemini API  
+**API:** Google Gemini API
+
 **Python SDK:** `google-genai`
+
+### AI Capabilities
+
+- Answers business-related and financial questions.
+- Analyzes available shop data.
+- Provides insights based on sales, expenses, customers, and products.
+- Converts voice-based business entries into structured transaction information.
+- Helps shopkeepers understand their business performance.
+
+### Voice Technology
+
+- Browser Web Speech API for speech recognition.
+- Language configuration: Indian English (`en-IN`).
+- Google Gemini for interpreting spoken business entries.
 
 ## 🛠️ Technology Stack
 
@@ -44,7 +55,9 @@ The AI assistant can:
 | Data Visualization | Recharts |
 | Backend | Python, FastAPI |
 | Database | SQLite |
-| AI Integration | Google Gemini 2.5 Flash |
+| AI Model | Google Gemini 2.5 Flash |
+| AI API | Google Gemini API |
+| Python AI SDK | google-genai |
 | Voice Input | Browser Web Speech API |
 | API Communication | REST API |
 | Development Tools | VS Code, Git, GitHub |
@@ -81,35 +94,55 @@ DukaanAI/
 
 ### Prerequisites
 
+Make sure the following tools are installed:
+
 - Python 3.10 or above
 - Node.js and npm
-- Google Gemini API key ([Get your API key from Google AI Studio](https://aistudio.google.com/))
 - Git
+- Google Gemini API key
+
+Get your Gemini API key from [Google AI Studio](https://aistudio.google.com/).
 
 ### 1. Clone the Repository
 
-Open PowerShell:
+Open PowerShell or a terminal:
 
-```powershell
+```bash
 git clone https://github.com/Anaghabhat28/DukaanAI.git
 cd DukaanAI
 ```
 
-### 2. Set Up the Backend
+### 2. Backend Setup
 
-Open Terminal 1 (PowerShell):
+Open the first terminal:
+
+```bash
+cd dukaanai/backend
+```
+
+Create a Python virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+Activate the virtual environment (Windows PowerShell):
 
 ```powershell
-cd dukaanai\backend
-
-python -m venv .venv
-
 .venv\Scripts\activate
+```
 
+Install the required dependencies:
+
+```bash
 pip install -r requirements.txt
 ```
 
-Create a `.env` file from `.env.example` if it does not already exist:
+### 3. Configure Environment Variables
+
+Create a `.env` file inside the `dukaanai/backend/` directory.
+
+You can copy the example file:
 
 ```powershell
 Copy-Item .env.example .env
@@ -121,51 +154,72 @@ Open the `.env` file and add your Gemini API key:
 GEMINI_API_KEY=your_gemini_api_key_here
 ```
 
-Start the backend server:
+**Important:** Replace the placeholder with your actual API key. Never upload your `.env` file or expose your API key publicly.
 
-```powershell
+### 4. Start the Backend Server
+
+In the backend terminal, run:
+
+```bash
 uvicorn main:app --reload --port 8000
 ```
 
-**Backend URL:** `http://127.0.0.1:8000`
+Backend URL:
 
-**API Documentation:** `http://127.0.0.1:8000/docs`
+`http://127.0.0.1:8000`
 
-### 3. Set Up the Frontend
+API Documentation:
 
-Open a second terminal (PowerShell):
+`http://127.0.0.1:8000/docs`
 
-```powershell
-cd dukaanai\frontend
+### 5. Frontend Setup
 
+Open a second terminal:
+
+```bash
+cd dukaanai/frontend
+```
+
+Install frontend dependencies:
+
+```bash
 npm install
+```
 
+Start the frontend development server:
+
+```bash
 npm run dev
 ```
 
-Open the URL displayed in the terminal (usually `http://localhost:5173`) in Chrome or Edge.
+Open the URL displayed in the terminal (usually):
 
-**Note:** `npm install` automatically installs all frontend dependencies listed in `package.json`, including Recharts. You do not need to install Recharts separately.
+`http://localhost:5173`
 
-## 🔐 Environment Variables
+**Note:** Keep both the backend and frontend terminals running while using DukaanAI.
 
-The backend uses environment variables to protect sensitive information.
+## 🔐 Environment Variables and Security
 
-Create a `.env` file inside the `dukaanai/backend/` directory and add:
+DukaanAI uses environment variables to protect sensitive configuration details.
 
-```env
-GEMINI_API_KEY=your_gemini_api_key_here
-```
+| Variable | Description |
+|---|---|
+| `GEMINI_API_KEY` | API key used to access Google Gemini |
 
-- Never upload your actual `.env` file or expose your Gemini API key.
-- Keep your `.env.example` file for other developers to understand the required configuration.
-- Ensure `.env` is included in `.gitignore`.
+Security practices:
+
+- Never commit or upload your actual `.env` file.
+- Keep `.env.example` in the public repository.
+- Add `.env` to `.gitignore`.
+- Never expose API keys in frontend code or public GitHub commits.
 
 ## 🎯 Project Objective
 
 The main objective of DukaanAI is to simplify business management for small shop owners by combining digital record-keeping with AI-powered assistance.
 
 It aims to make everyday business operations easier, more organized, and more accessible through a single platform.
+
+By integrating voice-based transactions, inventory management, financial tracking, and AI-powered insights, DukaanAI helps shopkeepers manage their businesses more efficiently.
 
 ## 👥 Team Members
 
