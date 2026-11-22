@@ -71,16 +71,6 @@ npm run dev
 
 Open the URL displayed in the terminal (usually `http://localhost:5173`).
 
-## Environment Variables
-
-| Variable | Description |
-|---|---|
-| `GEMINI_API_KEY` | Google Gemini API key |
-
-- Keep `.env` private.
-- Do not upload API keys to GitHub.
-- Keep `.env.example` in the repository.
-
 ## Important
 
 - Keep both backend and frontend terminals running.
