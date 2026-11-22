@@ -6,6 +6,9 @@ It brings essential business operations such as sales tracking, inventory manage
 
 The platform combines digital record-keeping, voice-based interaction, and intelligent financial insights to make everyday shop management easier, smarter, and more accessible.
 
+### 🎥 Demo Video
+Watch the DukaanAI demo to explore its features and see how it works: [Watch Demo](https://youtu.be/siy5NwnoNTs)
+
 ## ✨ Features
 
 - **User-Driven Store Setup:** Shopkeepers can enter their own store name, owner name, and opening cash drawer balance.
@@ -197,21 +200,6 @@ Open the URL displayed in the terminal (usually):
 `http://localhost:5173`
 
 **Note:** Keep both the backend and frontend terminals running while using DukaanAI.
-
-## 🔐 Environment Variables and Security
-
-DukaanAI uses environment variables to protect sensitive configuration details.
-
-| Variable | Description |
-|---|---|
-| `GEMINI_API_KEY` | API key used to access Google Gemini |
-
-Security practices:
-
-- Never commit or upload your actual `.env` file.
-- Keep `.env.example` in the public repository.
-- Add `.env` to `.gitignore`.
-- Never expose API keys in frontend code or public GitHub commits.
 
 ## 🎯 Project Objective
 
