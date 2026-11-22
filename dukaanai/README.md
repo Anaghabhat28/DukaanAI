@@ -8,6 +8,9 @@
 - **Complete Modules:** Dashboard, Sales (Manual & Inventory), Udhaar Book (Customer Credit Ledger), Expenses, Inventory, Reports, and DukaanAI Assistant.
 - **Data Visualization:** Uses Recharts for financial charts and dashboard visualizations.
 
+### 🎥 Demo Video
+Watch the DukaanAI demo to explore its features and see how it works: [Watch Demo](https://youtu.be/siy5NwnoNTs)
+
 ## Tech Stack
 
 - **Frontend:** React, Vite, JavaScript, CSS, Recharts
